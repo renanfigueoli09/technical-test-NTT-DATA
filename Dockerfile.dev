@@ -1,0 +1,15 @@
+FROM maven:3.9-eclipse-temurin-17
+
+WORKDIR /app
+
+# Copia só o pom primeiro (cache de dependências)
+COPY pom.xml .
+
+RUN mvn dependency:go-offline -B
+
+# Copia o restante do projeto
+COPY src ./src
+
+EXPOSE 8080
+
+CMD ["mvn", "spring-boot:run"]
